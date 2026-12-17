@@ -639,6 +639,7 @@ lib.WellSection = relm.define("WellSection", function(props)
 			caption = props.caption,
 		})
 	end
+	local frame_style = props.frame_style or "subheader_frame"
 
 	return VF({
 		bottom_margin = 6,
@@ -647,7 +648,7 @@ lib.WellSection = relm.define("WellSection", function(props)
 	}, {
 		Pr({
 			type = "frame",
-			style = "subheader_frame",
+			style = frame_style,
 			horizontally_stretchable = true,
 			bottom_margin = 4,
 		}, {

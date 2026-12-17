@@ -751,3 +751,46 @@ styles.relm_table_scroll_pane = {
 		vertical_spacing = 0,
 	},
 }
+
+styles.relm_subheader_frame_yellow = {
+	bottom_padding = 1,
+	graphical_set = {
+		base = {
+			bottom = {
+				position = { 256, 26 },
+				size = { 1, 8 },
+			},
+			center = {
+				position = { 256, 25 },
+				size = { 1, 1 },
+			},
+			tint = { 1, 1, 0, 1 },
+		},
+		shadow = {
+			bottom = {
+				position = { 208, 137 },
+				size = { 1, 8 },
+			},
+			center = {
+				position = { 208, 136 },
+				size = { 1, 1 },
+			},
+			draw_type = "outer",
+			scale = 0.5,
+			tint = { 0, 0, 0, 0.35 },
+		},
+	},
+	height = 36,
+	horizontal_flow_style = {
+		type = "horizontal_flow_style",
+		vertical_align = "center",
+	},
+	left_padding = 4,
+	never_hide_by_search = true,
+	parent = "frame",
+	right_padding = 4,
+	top_padding = 3,
+	type = "frame_style",
+	vertical_align = "center",
+	vertically_stretchable = "off",
+}

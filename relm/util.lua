@@ -171,7 +171,7 @@ function lib.use_throttled_repaint(dt)
 	local render_tick, set_render_tick = relm.use_state(0)
 
 	local function repaint()
-		local tick = game and game.tick or 0
+		local tick = game and game.ticks_played or 0
 		if tick - render_tick >= dt then set_render_tick(tick) end
 	end
 
