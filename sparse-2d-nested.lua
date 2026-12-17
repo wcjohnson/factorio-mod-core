@@ -6,7 +6,7 @@ local next = next
 
 local lib = {}
 
----@alias Sparse2DNested<T> table<number, table<number, T>>
+---@alias Sparse2DNested<T> table<integer, table<integer, T>>
 
 ---@generic T
 ---@param M Sparse2DNested<T>
