@@ -13,12 +13,18 @@ local storage = storage --[[@as Core.StorageWithPlayerState]]
 ---@class Core.PlayerStateClass
 ---@field new fun(self: Core.PlayerStateClass, player: LuaPlayer): Core.PlayerStateClass
 ---@field destroy fun(self: Core.PlayerStateClass)
----@field lua_player LuaPlayer
 
 ---@type Core.PlayerStateClass?
 local PlayerStateClass = nil
 
-function lib.init_player_state_library(clazz) PlayerStateClass = clazz end
+---Initialize the player state library. The given class will be used as the
+---player state class created when a new player is encountered.
+---
+---Player objects will be generated using `clazz:new(lua_player)`
+---which must
+---produce objects with a *registered* metatable, because
+---the objects will be placed in `storage`.
+function lib.bootstrap_player_state(clazz) PlayerStateClass = clazz end
 
 ---@param player_index int32
 ---@return Core.PlayerStateClass?
@@ -28,7 +34,7 @@ function lib.get_or_create_player_state(player_index)
 
 	if not PlayerStateClass then
 		return error(
-			"Player state system not initialized; consuming mods must call `init_player_state_library` at top of control phase."
+			"Player state system not initialized; consuming mods must call `bootstrap_player_state` at top of control phase."
 		)
 	end
 
