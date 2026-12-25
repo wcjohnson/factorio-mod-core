@@ -56,4 +56,10 @@ function lib.instanceof(obj, mt)
 	return false
 end
 
+---@param name string
+---@return table? class_metatable The metatable associated with the given class name, or nil if not found.
+function lib.get_class_from_name(name)
+	return registered_metatables[name]
+end
+
 return lib
